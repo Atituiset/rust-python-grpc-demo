@@ -1,0 +1,7 @@
+target/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+Cargo.lock
+*.zip
