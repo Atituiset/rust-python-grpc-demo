@@ -1,11 +1,11 @@
 mod generated;
 
-use generated::{Empty, DataResponse, DataServiceClient};
+use generated::{DataResponse, DataServiceClient};
 use tonic::Response;
 
 async fn fetch_data_from_b() -> Result<DataResponse, Box<dyn std::error::Error + Send + Sync>> {
-    let mut client: DataServiceClient = DataServiceClient::connect("http://[::1]:5003").await?;
-    let response: Response<DataResponse> = client.get_data().await?;
+    let mut client = DataServiceClient::connect("http://[::1]:5003").await?;
+    let response: Response<DataResponse> = client.get_data(generated::Empty {}).await?;
     Ok(response.into_inner())
 }
 
