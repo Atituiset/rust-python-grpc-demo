@@ -1,0 +1,26 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "rust-python-grpc-demo"
+    },
+    {
+      "path": "system_a",
+      "name": "System A (Flask)"
+    },
+    {
+      "path": "system_b",
+      "name": "System B (FastAPI + gRPC)"
+    },
+    {
+      "path": "system_c",
+      "name": "System C (Rust)"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": ".venv/bin/python",
+    "rust-analyzer.cargo.loadOutDirsFromCheck": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "go.languageServer": "gopls"
+  }
+}
