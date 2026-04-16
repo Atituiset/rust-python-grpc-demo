@@ -114,6 +114,36 @@ cd system_c && cargo run
 - System C uses `tonic-build` to auto-generate proto code from `proto/data.proto` (requires `protoc`)
 - Python proto files in `system_b/generated/` are generated using `grpc_tools.protoc`
 
+## VS Code Setup
+
+### Code Navigation (Go to Definition)
+
+This multi-language project requires VS Code configuration for proper code navigation:
+
+1. Create `.vscode/settings.json`:
+```json
+{
+  "rust-analyzer.cargo.loadOutDirsFromCheck": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "go.languageServer": "gopls"
+}
+```
+
+2. Regenerate Python proto files for navigation:
+```bash
+cd system_b
+python3 -m pip install --break-system-packages grpcio-tools
+python3 -m grpc_tools.protoc -I../proto --python_out=generated --pyi_out=generated --grpc_python_out=generated ../proto/data.proto
+touch generated/__init__.py
+touch generated/py.typed
+```
+
+3. Open project: `cd /path/to/project && code .`
+
+### Debugging
+
+Create `.vscode/launch.json` for debugging all three services.
+
 ## Testing
 
 ### 运行所有测试
